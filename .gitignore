@@ -1,0 +1,16 @@
+﻿vendor/
+.env
+.env.*
+!.env.example
+
+# Carpetas de contexto / IA
+docs/
+.atl/
+skills/
+openspec/
+
+
+
+esquema_de_base_de_datos_postgresql.sql
+Sis_inventario
+Sis_inventario.sql

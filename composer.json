@@ -1,0 +1,13 @@
+{
+    "name": "jeandel.jh/sis_inventario", 
+    "description": "Sistema de inventario",
+    "autoload": {
+        "psr-4": {
+            "SisInventario\\": "src/", 
+            "Config\\": "config/"
+        }
+    },
+    "require": {
+        "phpmailer/phpmailer": "^7.1"
+    }
+}

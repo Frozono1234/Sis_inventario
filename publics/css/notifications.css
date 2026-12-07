@@ -1,0 +1,89 @@
+.system-notice,
+.alert-danger {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    margin: 0 0 1rem;
+    padding: 0.875rem 1rem;
+    border: 1px solid transparent;
+    border-radius: 0.375rem;
+    box-shadow: 0 0.125rem 0.25rem rgba(33, 37, 41, 0.08);
+    font-size: 0.925rem;
+    line-height: 1.5;
+    transition: opacity 200ms ease, transform 200ms ease;
+}
+
+.system-notice[hidden],
+.alert-danger[hidden] {
+    display: none;
+}
+
+.system-notice--success {
+    border-color: var(--brand-success-border, #a3cfbb);
+    background-color: var(--brand-success-bg, #d1e7dd);
+    color: var(--brand-success, #0f5132);
+}
+
+.system-notice--error,
+.alert-danger {
+    border-color: var(--brand-error-border, #f1aeb5);
+    background-color: var(--brand-error-bg, #f8d7da);
+    color: var(--brand-red, #842029);
+}
+
+.system-notice--info {
+    border-color: var(--brand-info-border, #9eeaf9);
+    background-color: var(--brand-info-bg, #cff4fc);
+    color: var(--brand-info, #055160);
+}
+
+.alert-success {
+    border-color: var(--brand-success-border, #a3cfbb);
+    background-color: var(--brand-success-bg, #d1e7dd);
+    color: var(--brand-success, #0f5132);
+}
+
+.alert-warning {
+    border-color: var(--brand-warning-border, #f3c8ad);
+    background-color: var(--brand-warning-bg, #fff1e8);
+    color: var(--brand-orange-dark, #664d03);
+}
+
+.alert-info {
+    border-color: var(--brand-info-border, #b7d5e9);
+    background-color: var(--brand-info-bg, #e7f2fa);
+    color: var(--brand-info, #055160);
+}
+
+.system-notice__close {
+    flex: 0 0 auto;
+    margin: -0.25rem -0.375rem 0 auto;
+    padding: 0.125rem 0.375rem;
+    border: 0;
+    border-radius: 0.25rem;
+    background: transparent;
+    color: inherit;
+    font-size: 1.5rem;
+    font-weight: 400;
+    line-height: 1;
+    opacity: 0.65;
+    cursor: pointer;
+}
+
+.system-notice__close:hover,
+.system-notice__close:focus-visible {
+    opacity: 1;
+}
+
+.system-notice--closing {
+    opacity: 0;
+    transform: translateY(-6px);
+    pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .system-notice,
+    .alert-danger {
+        transition: none;
+    }
+}
