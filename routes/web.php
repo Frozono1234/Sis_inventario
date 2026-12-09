@@ -189,9 +189,9 @@ if ($route === 'logout') {
 
 $protectedRoutes = [
     'admin' => ['administrador'],
-    'bienes' => ['bienes'],
-    'soporte' => ['soporte', 'soporte tecnico'],
-    'usuario' => ['empleado', 'bienes'],
+    'bienes' => ['bienes', 'bienes_nacionales'],
+    'soporte' => ['soporte', 'soporte tecnico', 'soporte_tecnico'],
+    'usuario' => ['empleado', 'bienes', 'bienes_nacionales'],
 ];
 
 if (isset($protectedRoutes[$route])) {

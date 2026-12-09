@@ -381,8 +381,8 @@ final class AuthController
         $rol = strtolower(trim((string) ($_SESSION['rol'] ?? '')));
         $rolesPorDestino = [
             'admin' => 'administrador',
-            'bienes' => 'bienes',
-            'soporte' => ['soporte', 'soporte tecnico'],
+            'bienes' => ['bienes', 'bienes_nacionales'],
+            'soporte' => ['soporte', 'soporte tecnico', 'soporte_tecnico'],
             'usuario' => 'empleado',
         ];
         $destino = 'unauthorized';

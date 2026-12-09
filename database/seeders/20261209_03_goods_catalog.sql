@@ -1,5 +1,3 @@
-BEGIN;
-
 WITH tipos (id_clasificacion, no_tipo_espe, nombre, descripcion) AS (
     VALUES
         (
@@ -13,6 +11,84 @@ WITH tipos (id_clasificacion, no_tipo_espe, nombre, descripcion) AS (
             2,
             'Tierras y Terrenos',
             'Terrenos urbanos, rurales, parcelas y lotes institucionales.'
+        ),
+        (
+            2,
+            1,
+            'Maquinarias, Muebles y Demas Equipos de oficina',
+            'Equipos y mobiliario general de oficinas administrativas.'
+        ),
+        (
+            2,
+            2,
+            'Mobiliario y Enceres de Alojamiento',
+            'Muebles destinados para dormitorios, residencias o alojamiento.'
+        ),
+        (
+            2,
+            3,
+            'Maquinaria y Demas Equipos de Construccion, Campo, Industria y Taller',
+            'Maquinaria pesada y herramientas de taller o campo.'
+        ),
+        (
+            2,
+            4,
+            'Equipos de Transporte',
+            'Vehiculos automotores y medios de transporte.'
+        ),
+        (
+            2,
+            5,
+            'Equipos de Telecomunicacion',
+            'Sistemas de radio, telefonia y transmision de datos.'
+        ),
+        (
+            2,
+            6,
+            'Equipos Medicos',
+            'Aparatos e instrumentos medicos quirurgicos.'
+        ),
+        (
+            2,
+            7,
+            'Equipos Medicos y Enseñanza',
+            'Equipos didacticos, de laboratorio y enseñanza.'
+        ),
+        (
+            2,
+            8,
+            'Colecciones Culturales, Artisticas e Historicas',
+            'Obras de arte, piezas museisticas y colecciones historicas.'
+        ),
+        (
+            2,
+            9,
+            'Armamentos y Equipos de Defensa',
+            'Equipamiento de seguridad y defensa.'
+        ),
+        (
+            2,
+            10,
+            'Instalaciones Provisionales',
+            'Bienes e instalaciones temporales o modulares.'
+        ),
+        (
+            2,
+            11,
+            'Otros Elementos devolutivos',
+            'Bienes devolutivos diversos no clasificados en otra categoria.'
+        ),
+        (
+            3,
+            12,
+            'Semovientes',
+            'Animales de cria, carga o produccion.'
+        ),
+        (
+            2,
+            13,
+            'Equipos de Procesamientos de Datos',
+            'Computadoras, servidores, impresoras y perifericos de TI.'
         )
 )
 UPDATE t_bienes_tipos_esp AS tipo
@@ -35,6 +111,84 @@ WITH tipos (id_clasificacion, no_tipo_espe, nombre, descripcion) AS (
             2,
             'Tierras y Terrenos',
             'Terrenos urbanos, rurales, parcelas y lotes institucionales.'
+        ),
+        (
+            2,
+            1,
+            'Maquinarias, Muebles y Demas Equipos de oficina',
+            'Equipos y mobiliario general de oficinas administrativas.'
+        ),
+        (
+            2,
+            2,
+            'Mobiliario y Enceres de Alojamiento',
+            'Muebles destinados para dormitorios, residencias o alojamiento.'
+        ),
+        (
+            2,
+            3,
+            'Maquinaria y Demas Equipos de Construccion, Campo, Industria y Taller',
+            'Maquinaria pesada y herramientas de taller o campo.'
+        ),
+        (
+            2,
+            4,
+            'Equipos de Transporte',
+            'Vehiculos automotores y medios de transporte.'
+        ),
+        (
+            2,
+            5,
+            'Equipos de Telecomunicacion',
+            'Sistemas de radio, telefonia y transmision de datos.'
+        ),
+        (
+            2,
+            6,
+            'Equipos Medicos',
+            'Aparatos e instrumentos medicos quirurgicos.'
+        ),
+        (
+            2,
+            7,
+            'Equipos Medicos y Enseñanza',
+            'Equipos didacticos, de laboratorio y enseñanza.'
+        ),
+        (
+            2,
+            8,
+            'Colecciones Culturales, Artisticas e Historicas',
+            'Obras de arte, piezas museisticas y colecciones historicas.'
+        ),
+        (
+            2,
+            9,
+            'Armamentos y Equipos de Defensa',
+            'Equipamiento de seguridad y defensa.'
+        ),
+        (
+            2,
+            10,
+            'Instalaciones Provisionales',
+            'Bienes e instalaciones temporales o modulares.'
+        ),
+        (
+            2,
+            11,
+            'Otros Elementos devolutivos',
+            'Bienes devolutivos diversos no clasificados en otra categoria.'
+        ),
+        (
+            3,
+            12,
+            'Semovientes',
+            'Animales de cria, carga o produccion.'
+        ),
+        (
+            2,
+            13,
+            'Equipos de Procesamientos de Datos',
+            'Computadoras, servidores, impresoras y perifericos de TI.'
         )
 )
 INSERT INTO t_bienes_tipos_esp (id_clasificacion, no_tipo_espe, nombre, descripcion)
@@ -133,4 +287,3 @@ WHERE NOT EXISTS (
       AND existente.no_tipo_detalle = detalles.no_tipo_detalle
 );
 
-COMMIT;

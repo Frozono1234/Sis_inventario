@@ -1,5 +1,3 @@
-BEGIN;
-
 INSERT INTO public.t_bien_clasificacion (id_clas, nombre, descripcion)
 VALUES
     (
@@ -17,7 +15,9 @@ VALUES
         'Bienes Semovientes',
         'Animales de cría, carga o producción.'
     )
-ON CONFLICT (id_clas) DO NOTHING;
+ON CONFLICT (id_clas) DO UPDATE
+SET nombre = EXCLUDED.nombre,
+    descripcion = EXCLUDED.descripcion;
 
 SELECT setval(
     'public.t_bien_clasificacion_id_clas_seq',
@@ -25,8 +25,6 @@ SELECT setval(
         COALESCE(MAX(id_clas), 1),
         (SELECT last_value FROM public.t_bien_clasificacion_id_clas_seq)
     ),
-    true
+    EXISTS (SELECT 1 FROM public.t_bien_clasificacion)
 )
 FROM public.t_bien_clasificacion;
-
-COMMIT;

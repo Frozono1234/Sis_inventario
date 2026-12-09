@@ -102,8 +102,10 @@ $menuPorRol = [
     'administrador' => $menuAdmin,
     'soporte' => $menuSoporte,
     'soporte tecnico' => $menuSoporte,
+    'soporte_tecnico' => $menuSoporte,
     'empleado' => $menuEmpleado,
     'bienes' => $menuBienes,
+    'bienes_nacionales' => $menuBienes,
 ];
 $seccionesMenu = $menuPorRol[$rolVista] ?? [$menuResumen];
 ?>

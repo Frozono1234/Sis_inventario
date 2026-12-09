@@ -412,7 +412,11 @@ final class AdminController
 
     private function esRolBienes(): bool
     {
-        return strtolower(trim((string) ($_SESSION['rol'] ?? ''))) === 'bienes';
+        return in_array(
+            strtolower(trim((string) ($_SESSION['rol'] ?? ''))),
+            ['bienes', 'bienes_nacionales'],
+            true
+        );
     }
 
     private function usuarioAccion(): string

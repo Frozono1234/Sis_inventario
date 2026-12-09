@@ -115,14 +115,35 @@ El sistema utiliza PHPMailer para el restablecimiento de contraseñas y otras co
 
 ## Base de datos
 
-La aplicación utiliza PDO con PostgreSQL. Los archivos SQL disponibles incluyen:
+La aplicación utiliza PDO con PostgreSQL. Para preparar o actualizar el esquema,
+ejecuta desde la raíz del proyecto:
 
-- `database/Sis_inventario_db`: esquema y datos principales.
+```bash
+php run_goods_migrations.php
+```
+
+El ejecutor muestra la base de datos de destino y solo escribe cambios después de
+confirmar exactamente `MIGRAR`. Las migraciones se ejecutan en orden, dentro de
+transacciones, y quedan registradas en `public.schema_migrations`. Los seeders son
+idempotentes y se pueden volver a ejecutar. El proceso crea el esquema, pero no
+importa usuarios, contraseñas hash, reportes ni activos del backup. Los departamentos
+quedan vacíos para gestionarlos desde el sistema.
+
+Migraciones y datos base:
+
+- `database/Sis_inventario_db`: backup de referencia del esquema y datos existentes;
+  no se importa directamente.
+- `database/migrations/20261020_create_system_schema.sql`: tablas, secuencias,
+  restricciones e índices de las áreas de autenticación, inventario, soporte y bienes.
 - `database/migrations/20261021_create_password_reset_tables.sql`: tablas de recuperación de contraseña.
+- `database/migrations/20261022_add_equipment_serial_unique.sql`: unicidad del identificador
+  patrimonial de los equipos.
 - `database/migrations/20261023_add_employee_report_details.sql`: datos adicionales para reportes de empleados.
-- `database/migrations/20261127_seed_goods_specific_details.sql`: detalles específicos de bienes.
-- `database/migrations/20261202_seed_goods_classifications.sql`: clasificaciones de bienes.
-- `database/repair_postgresql_sequences.sql`: reparación de secuencias PostgreSQL.
+- `database/seeders/20261209_01_roles.sql`: roles fijos del sistema.
+- `database/seeders/20261209_02_goods_classifications.sql` y
+  `database/seeders/20261209_03_goods_catalog.sql`: catálogo base de clasificaciones,
+  tipos específicos y detalles de bienes.
+- `database/repair_postgresql_sequences.sql`: reparación manual de secuencias PostgreSQL.
 
 ## Rutas principales
 

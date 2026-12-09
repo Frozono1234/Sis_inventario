@@ -5,7 +5,7 @@ declare(strict_types=1);
 use SisInventario\Helpers\AssetHelper;
 
 $rolVista = strtolower(trim((string) ($_SESSION['rol'] ?? 'administrador')));
-$rutaPanel = $rolVista === 'bienes' ? 'bienes' : 'admin';
+$rutaPanel = in_array($rolVista, ['bienes', 'bienes_nacionales'], true) ? 'bienes' : 'admin';
 $usuarioNombre = (string) ($_SESSION['nombre'] ?? 'Administrador');
 $usuarioCedula = (string) ($_SESSION['cedula'] ?? '');
 
