@@ -93,14 +93,16 @@ $formAction = $esEdicion ? 'update-equipment' : 'create-equipment';
                             required>
                     </div>
                     <div class="col-12 col-md-6">
-                        <label class="form-label" for="support-equipment-model">Modelo</label>
+                        <label class="form-label" for="support-equipment-model">
+                            Modelo<?= $esEdicion ? '' : ' (opcional)' ?>
+                        </label>
                         <input
                             class="form-control"
                             id="support-equipment-model"
                             name="modelo"
                             value="<?= $escape($registro['modelo'] ?? '') ?>"
                             maxlength="50"
-                            required>
+                            <?= $esEdicion ? 'required' : '' ?>>
                     </div>
                     <div class="col-12 col-md-6">
                         <label class="form-label" for="support-equipment-status">Estado</label>

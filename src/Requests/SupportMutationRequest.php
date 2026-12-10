@@ -54,7 +54,9 @@ final class SupportMutationRequest
         $data = [
             'action' => $create ? 'create-equipment' : 'update-equipment',
             'marca' => $this->requiredString($input, 'marca', 50, 'La marca'),
-            'modelo' => $this->requiredString($input, 'modelo', 50, 'El modelo'),
+            'modelo' => $create
+                ? $this->optionalString($input, 'modelo', 50)
+                : $this->requiredString($input, 'modelo', 50, 'El modelo'),
             'tipo_equipo' => $this->oneOf(
                 $input,
                 'tipo_equipo',

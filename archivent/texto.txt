@@ -1,0 +1,15 @@
+Archivo de registro de usuario sobre bugs del sistema 
+
+
+para futuras modificaciones añadir un QR que muestre las especificaciones del equipo
+registrado
+
+
+bugs: 
+
+al eliminar un nuevo equipo, no sera eliminado por solo tener historial a menos de que el 
+titular de ese registro elimine el equipo 
+
+añadir un buscador al listado al modulo de componentes
+otro listado de equipos con toda su información en base a los componentes asociados
+a el mismo  
