@@ -1,0 +1,610 @@
+================================================================================
+ESPECIFICACIÓN DE CAMPOS ESPECÍFICOS POR TIPO DE BIEN (ESTÁNDAR SUDEBIP)
+Propósito: Guía de referencia para renderizado dinámico de formularios
+(Clasificación General -> Tipo Específico -> Detalle) en GitHub Copilot.
+================================================================================
+
+NOTA DE ARQUITECTURA PARA GITHUB COPILOT:
+Los campos transversales (Clasificación, Correlativo, Código Patrimonial,
+Forma/Fecha/Valor de Adquisición, Ubicación Administrativa, Estado Operativo,
+Custodio, Póliza de Seguro y Observaciones) se mantienen como núcleo común.
+A continuación se listan ÚNICAMENTE los campos particulares de la Ficha Técnica
+y Documental que deben cambiar según la combinación:
+[Clasificación General] > [Tipo Específico] > [Detalle].
+
+--------------------------------------------------------------------------------
+1. CLASIFICACIÓN GENERAL: BIENES MUEBLES
+--------------------------------------------------------------------------------
+
+>>> TIPO ESPECÍFICO: Equipos de Procesamientos de Datos
+(Ref. SUDEBIP Anexo T.8 Grupo 1 + Anexo T.11 Componentes)
+
+DETALLE: Bienes Muebles, Equipos de Procesamientos de Datos, Computadoras de Escritorio.
+Campos específicos a registrar:
+- Código interno
+- Serial del fabricante (CPU / Chasis)
+- Marca
+- Modelo
+- Color
+- Año de fabricación
+- Posee componentes serializados asociados (Sí / No -> habilita sub-registro de Monitor, Teclado, Mouse, UPS o componentes internos según Anexo T.11)
+- Especificaciones de hardware (Procesador, Memoria RAM, Almacenamiento - opcional técnico)
+
+DETALLE: Bienes Muebles, Equipos de Procesamientos de Datos, Computadoras Portátiles y Móviles.
+Campos específicos a registrar:
+- Código interno
+- Serial del fabricante
+- Marca
+- Modelo
+- Color
+- Año de fabricación
+- Posee componentes / accesorios serializados (Cargador, Docking Station, Estación base)
+
+DETALLE: Bienes Muebles, Equipos de Procesamientos de Datos, Servidores y Almacenamiento.
+Campos específicos a registrar:
+- Código interno
+- Serial del fabricante (Service Tag / Serial de Chasis)
+- Marca
+- Modelo
+- Año de fabricación
+- Factor de forma / Montaje (Rack / Torre)
+- Posee componentes serializados (Discos, Fuentes redundantes, Módulos)
+
+DETALLE: Bienes Muebles, Equipos de Procesamientos de Datos, Periféricos de Salida y Digitalización.
+Campos específicos a registrar:
+- Código interno
+- Serial del fabricante
+- Marca
+- Modelo
+- Color
+- Año de fabricación
+- Tecnología / Tipo (Impresora Láser, Inyección, Multifuncional, Escáner, Plotter, Proyector)
+
+DETALLE: Bienes Muebles, Equipos de Procesamientos de Datos, Protección Eléctrica y Respaldo TI.
+Campos específicos a registrar:
+- Código interno
+- Serial del fabricante
+- Marca
+- Modelo
+- Año de fabricación
+- Capacidad nominal (VA / kVA / Watts)
+
+--------------------------------------------------------------------------------
+
+>>> TIPO ESPECÍFICO: Equipos de Telecomunicación
+(Ref. SUDEBIP Anexo T.8 Grupo 1)
+
+DETALLE: Bienes Muebles, Equipos de Telecomunicación, Equipos de Telefonía y Comunicación Interna.
+Campos específicos a registrar:
+- Código interno
+- Serial del fabricante
+- Marca
+- Modelo
+- Color
+- Año de fabricación
+- Tipo de terminal / central (Teléfono IP, Analógico, Central PBX, Consola)
+- Dirección MAC / IMEI (si aplica)
+
+DETALLE: Bienes Muebles, Equipos de Telecomunicación, Equipos de Radiocomunicación.
+Campos específicos a registrar:
+- Código interno
+- Serial del fabricante
+- Marca
+- Modelo
+- Color
+- Año de fabricación
+- Tipo de equipo (Radio portátil/handheld, Radio base, Repetidor, Antena)
+- Banda / Rango de frecuencia (VHF / UHF / HF)
+- Serial de batería / accesorios (si aplica como componente)
+
+DETALLE: Bienes Muebles, Equipos de Telecomunicación, Equipos de Conectividad y Redes.
+Campos específicos a registrar:
+- Código interno
+- Serial del fabricante
+- Marca
+- Modelo
+- Color
+- Año de fabricación
+- Tipo de dispositivo (Switch, Router, Access Point, Firewall, Modem, Patch Panel activo)
+- Cantidad de puertos / interfaz principal
+
+DETALLE: Bienes Muebles, Equipos de Telecomunicación, Equipos de Audio, Sonido y Señalamiento.
+Campos específicos a registrar:
+- Código interno
+- Serial del fabricante
+- Marca
+- Modelo
+- Color
+- Año de fabricación
+- Potencia / Especificación técnica (Consola, Amplificador, Corneta, Micrófono, Megáfono)
+
+--------------------------------------------------------------------------------
+
+>>> TIPO ESPECÍFICO: Equipos de Transporte
+(Ref. SUDEBIP Anexo T.8 Grupo 1 - Datos Particulares de Vehículos y Anexo G)
+
+DETALLE: Bienes Muebles, Equipos de Transporte, Vehículos Automotores Terrestres de Pasajeros.
+Campos específicos a registrar:
+- Clase de vehículo (Automóvil, Camioneta, Autobús, Minibús, Rústico - Anexo G)
+- Marca
+- Modelo
+- Año de fabricación
+- Color
+- Placa
+- Serial de carrocería (NIV / VIN)
+- Serial de motor
+- Tipo de combustible (Gasolina, Diésel, Gas, Eléctrico/Híbrido)
+- Capacidad de puestos / pasajeros
+- Número de Certificado de Origen / Título de Propiedad (INTT)
+- Nombre de la Oficina de Registro Automotor / Tránsito y Fecha de registro
+
+DETALLE: Bienes Muebles, Equipos de Transporte, Vehículos de Carga y Trabajo.
+Campos específicos a registrar:
+- Clase de vehículo (Camión, Pick-up, Furgón, Chuto, Remolque - Anexo G)
+- Marca
+- Modelo
+- Año de fabricación
+- Color
+- Placa
+- Serial de carrocería (NIV / VIN)
+- Serial de motor
+- Tipo de combustible
+- Capacidad de carga (Toneladas / Kg) y Número de ejes
+- Número de Título de Propiedad / Certificado INTT
+
+DETALLE: Bienes Muebles, Equipos de Transporte, Vehículos de Emergencia y Seguridad.
+Campos específicos a registrar:
+- Clase de vehículo (Ambulancia, Patrulla, Unidad de Rescate / Bomberos - Anexo G)
+- Marca
+- Modelo
+- Año de fabricación
+- Color
+- Placa
+- Serial de carrocería (NIV / VIN)
+- Serial de motor
+- Tipo de combustible
+- Equipamiento especial adosado (Coctelera/sirena, camilla, radiobase -> registrar componentes en Anexo T.11)
+
+DETALLE: Bienes Muebles, Equipos de Transporte, Vehículos de Dos Ruedas y Tracción Menor.
+Campos específicos a registrar:
+- Clase de vehículo (Motocicleta, Cuatrimoto, Bicicleta - Anexo G)
+- Marca
+- Modelo
+- Año de fabricación
+- Color
+- Placa (si es motorizado)
+- Serial de cuadro / chasis (VIN)
+- Serial de motor (si aplica)
+- Cilindrada (cc)
+
+DETALLE: Bienes Muebles, Equipos de Transporte, Equipos de Elevación y Carga Interna.
+Campos específicos a registrar:
+- Clase de equipo (Montacargas, Transpaleta eléctrica, Grúa móvil, Plataforma elevadora)
+- Marca
+- Modelo
+- Año de fabricación
+- Color
+- Serial del equipo / chasis
+- Serial de motor (eléctrico o combustión)
+- Capacidad máxima de levante (Kg / Ton) y altura máxima
+
+--------------------------------------------------------------------------------
+
+>>> TIPO ESPECÍFICO: Maquinarias, Muebles y Demás Equipos de Oficina
+(Ref. SUDEBIP Anexo T.8 Grupo 1)
+
+DETALLE: Bienes Muebles, Maquinarias, Muebles y Demás Equipos de Oficina, Mobiliario de Oficina.
+Campos específicos a registrar:
+- Código interno
+- Marca (o "Sin Marca" / Fabricación nacional)
+- Modelo / Referencia
+- Color
+- Material predominante (Madera, Metal, Melamina, Vidrio, Plástico, Tapizado)
+- Dimensiones aproximadas (Largo x Ancho x Alto)
+- Cantidad de gavetas / puestos / cuerpos (según aplique)
+
+DETALLE: Bienes Muebles, Maquinarias, Muebles y Demás Equipos de Oficina, Máquinas y Equipos de Oficina.
+Campos específicos a registrar:
+- Código interno
+- Serial del fabricante
+- Marca
+- Modelo
+- Color
+- Año de fabricación
+- Tipo de máquina (Destructora de papel, Encuadernadora, Guillotina, Sumadora, Contadora de billetes, Reloj biométrico)
+
+DETALLE: Bienes Muebles, Maquinarias, Muebles y Demás Equipos de Oficina, Equipos de Climatización y Ambiente.
+Campos específicos a registrar:
+- Código interno
+- Serial del fabricante (Unidad evaporadora / condensadora)
+- Marca
+- Modelo
+- Color
+- Año de fabricación
+- Capacidad térmica (BTU / Toneladas de refrigeración)
+- Voltaje de operación (110V / 220V) y Tipo (Split, Ventana, Central, Deshumidificador)
+- Posee componentes serializados (Unidad exterior/condensadora asociada)
+
+DETALLE: Bienes Muebles, Maquinarias, Muebles y Demás Equipos de Oficina, Símbolos Patrios y Decoración Institucional.
+Campos específicos a registrar:
+- Código interno
+- Descripción detallada del elemento (Bandera, Escudo, Cuadro institucional, Asta, Placa conmemorativa)
+- Material predominante
+- Color
+- Dimensiones
+
+--------------------------------------------------------------------------------
+
+>>> TIPO ESPECÍFICO: Mobiliario y Enseres de Alojamiento
+(Ref. SUDEBIP Anexo T.8 Grupo 1)
+
+DETALLE: Bienes Muebles, Mobiliario y Enseres de Alojamiento, Mobiliario de Dormitorio y Residencia.
+Campos específicos a registrar:
+- Código interno
+- Marca
+- Modelo
+- Color
+- Material predominante (Madera, Hierro forjado, Melamina, Tela)
+- Tamaño / Capacidad (Individual, Matrimonial, Litera, Cuerpos)
+
+DETALLE: Bienes Muebles, Mobiliario y Enseres de Alojamiento, Equipos de Cocina, Comedor y Refrigeración.
+Campos específicos a registrar:
+- Código interno
+- Serial del fabricante
+- Marca
+- Modelo
+- Color
+- Año de fabricación
+- Fuente de energía / Combustible (Eléctrico 110V/220V, Gas directo/bombona)
+- Capacidad (Litros, Pies cúbicos, Número de hornillas/quemadores)
+
+DETALLE: Bienes Muebles, Mobiliario y Enseres de Alojamiento, Equipos de Lavandería y Limpieza.
+Campos específicos a registrar:
+- Código interno
+- Serial del fabricante
+- Marca
+- Modelo
+- Color
+- Año de fabricación
+- Capacidad de carga / Potencia (Kg, Litros, HP/Watts)
+
+--------------------------------------------------------------------------------
+
+>>> TIPO ESPECÍFICO: Maquinaria y Demás Equipos de Construcción, Campo, Industria y Taller
+(Ref. SUDEBIP Anexo T.8 Grupo 1)
+
+DETALLE: Bienes Muebles, Maquinaria y Demás Equipos de Construcción, Campo, Industria y Taller, Equipos de Taller y Herramientas de Uso General.
+Campos específicos a registrar:
+- Código interno
+- Serial del fabricante
+- Marca
+- Modelo
+- Color
+- Año de fabricación
+- Potencia / Capacidad (HP, Watts, PSI para compresores, Amperios para soldadoras)
+- Tipo de alimentación (Eléctrica monofásica/trifásica, Neumática, Manual)
+
+DETALLE: Bienes Muebles, Maquinaria y Demás Equipos de Construcción, Campo, Industria y Taller, Maquinarias y Equipo de Construcción y Conservación.
+Campos específicos a registrar:
+- Código interno
+- Serial del fabricante / Chasis
+- Serial de motor (si es autopropulsado o a combustión)
+- Marca
+- Modelo
+- Año de fabricación
+- Color
+- Capacidad / Potencia (HP, m3 para mezcladoras, kVA para plantas eléctricas)
+
+DETALLE: Bienes Muebles, Maquinaria y Demás Equipos de Construcción, Campo, Industria y Taller, Maquinaria y Equipo para Mantenimiento de Automotores.
+Campos específicos a registrar:
+- Código interno
+- Serial del fabricante
+- Marca
+- Modelo
+- Color
+- Año de fabricación
+- Capacidad operativa (Toneladas para elevadores/gatos, PSI, Voltaje)
+
+DETALLE: Bienes Muebles, Maquinaria y Demás Equipos de Construcción, Campo, Industria y Taller, Maquinaria Agrícola, Jardinería y Campo.
+Campos específicos a registrar:
+- Código interno
+- Serial del fabricante / Chasis
+- Serial de motor (si aplica)
+- Marca
+- Modelo
+- Año de fabricación
+- Color
+- Tipo de motor / Combustible (2 tiempos, 4 tiempos, Diésel, Eléctrico)
+
+DETALLE: Bienes Muebles, Maquinaria y Demás Equipos de Construcción, Campo, Industria y Taller, Equipos de Carpintería y Herrería.
+Campos específicos a registrar:
+- Código interno
+- Serial del fabricante
+- Marca
+- Modelo
+- Color
+- Año de fabricación
+- Potencia del motor (HP / RPM) y Voltaje
+
+--------------------------------------------------------------------------------
+
+>>> TIPO ESPECÍFICO: Equipos Médicos
+(Ref. SUDEBIP Anexo T.8 Grupo 1)
+
+DETALLE: Bienes Muebles, Equipos Médicos, Mobiliario Clínico y Hospitalario.
+Campos específicos a registrar:
+- Código interno
+- Serial del fabricante (si aplica, ej. camas eléctricas)
+- Marca
+- Modelo
+- Color
+- Material predominante (Acero inoxidable, Aluminio, Pintura electrostática)
+- Mecanismo (Manual, Hidráulico, Eléctrico)
+
+DETALLE: Bienes Muebles, Equipos Médicos, Equipos de Diagnóstico y Monitoreo.
+Campos específicos a registrar:
+- Código interno
+- Serial del fabricante
+- Marca
+- Modelo
+- Color
+- Año de fabricación
+- Registro sanitario / Certificación técnica (si aplica)
+- Posee componentes / sondas / transductores serializados (Anexo T.11)
+
+DETALLE: Bienes Muebles, Equipos Médicos, Equipos Odontológicos.
+Campos específicos a registrar:
+- Código interno
+- Serial del fabricante
+- Marca
+- Modelo
+- Color
+- Año de fabricación
+- Posee componentes serializados (Compresor odontológico, lámpara de fotocurado, pieza de mano, unidad de rayos X)
+
+DETALLE: Bienes Muebles, Equipos Médicos, Equipos de Primeros Auxilios y Emergencia.
+Campos específicos a registrar:
+- Código interno
+- Serial del fabricante (ej. Desfibrilador DEA, Tensiómetro digital, Bombona de oxígeno)
+- Marca
+- Modelo
+- Color
+- Año de fabricación
+
+--------------------------------------------------------------------------------
+
+>>> TIPO ESPECÍFICO: Equipos Médicos y Enseñanza
+(Ref. SUDEBIP Anexo T.8 Grupo 1)
+
+DETALLE: Bienes Muebles, Equipos Médicos y Enseñanza, Mobiliario Académico y de Aulas.
+Campos específicos a registrar:
+- Código interno
+- Marca
+- Modelo
+- Color
+- Material predominante (Estructura metálica, Madera, Polipropileno, Formica)
+- Tipo específico (Pupitre, Mesa-silla, Pizarra acrílica/magnética, Cátedra, Estantería de biblioteca)
+
+DETALLE: Bienes Muebles, Equipos Médicos y Enseñanza, Equipos Audiovisuales y Didácticos.
+Campos específicos a registrar:
+- Código interno
+- Serial del fabricante
+- Marca
+- Modelo
+- Color
+- Año de fabricación
+- Tipo de equipo (Pizarra interactiva, Televisor, Cámara fotográfica/video, Pantalla de proyección)
+
+DETALLE: Bienes Muebles, Equipos Médicos y Enseñanza, Equipos Científicos y de Laboratorio.
+Campos específicos a registrar:
+- Código interno
+- Serial del fabricante
+- Marca
+- Modelo
+- Color
+- Año de fabricación
+- Tipo de instrumento (Microscopio, Balanza analítica, Centrífuga, Autoclave, Espectrofotómetro, Campana de extracción)
+- Rango / Precisión / Capacidad técnica
+- Posee componentes ópticos o módulos serializados (Anexo T.11)
+
+DETALLE: Bienes Muebles, Equipos Médicos y Enseñanza, Instrumentos Musicales y Equipos Deportivos.
+Campos específicos a registrar:
+- Código interno
+- Serial del fabricante (si aplica, ej. instrumentos musicales o máquinas de gimnasio)
+- Marca
+- Modelo
+- Color
+- Material predominante
+
+--------------------------------------------------------------------------------
+
+>>> TIPO ESPECÍFICO: Armamentos y Equipos de Defensa
+(Ref. SUDEBIP Anexo T.8 Grupo 1 - Control especial de armamento institucional)
+
+DETALLE: Bienes Muebles, Armamentos y Equipos de Defensa, Armamento Institucional.
+Campos específicos a registrar:
+- Código interno
+- Serial del arma (Obligatorio, troquelado en cañón/armazón)
+- Marca / Fabricante
+- Modelo
+- Calibre
+- Tipo de arma (Pistola, Revólver, Escopeta, Fusil, Carabina)
+- Color / Acabado
+- Año de fabricación
+- Número de Porte / Permiso institucional (DAEX) y Fecha de emisión
+- Posee componentes serializados (Cargadores, miras ópticas - Anexo T.11)
+
+DETALLE: Bienes Muebles, Armamentos y Equipos de Defensa, Equipos de Protección y Seguridad Física.
+Campos específicos a registrar:
+- Código interno
+- Serial del fabricante
+- Marca
+- Modelo
+- Color
+- Año de fabricación
+- Nivel de protección / Norma (ej. Nivel IIIA para chalecos antibalas, Escudo, Casco, Detector de metales)
+- Fecha de vencimiento balístico (si aplica)
+
+--------------------------------------------------------------------------------
+
+>>> TIPO ESPECÍFICO: Colecciones Culturales, Artísticas e Históricas
+(Ref. SUDEBIP Anexo T.9 Grupo 2 - Obras de Arte y Colecciones)
+
+DETALLE: Bienes Muebles, Colecciones Culturales, Artísticas e Históricas, Obras de Arte.
+Campos específicos a registrar:
+- Código interno
+- Título / Denominación de la obra
+- Autor / Artista
+- Técnica / Material (Óleo sobre lienzo, Acrílico, Bronce, Madera tallada, Cerámica)
+- Dimensiones (Alto x Ancho x Profundidad en cm)
+- Año / Época de creación
+- Número de certificado de autenticidad / Avalúo artístico (si aplica)
+
+DETALLE: Bienes Muebles, Colecciones Culturales, Artísticas e Históricas, Piezas Históricas y Museísticas.
+Campos específicos a registrar:
+- Código interno
+- Denominación de la pieza
+- Procedencia / Época histórica
+- Material predominante
+- Dimensiones
+- Estado de conservación museística
+
+DETALLE: Bienes Muebles, Colecciones Culturales, Artísticas e Históricas, Colecciones Bibliográficas Especiales.
+Campos específicos a registrar:
+- Código interno
+- Título de la obra / colección
+- Autor / Editorial
+- Año de edición / Tomo
+- ISBN / Código de catalogación bibliográfica
+- Cantidad de volúmenes / ejemplares
+
+--------------------------------------------------------------------------------
+
+>>> TIPO ESPECÍFICO: Instalaciones Provisionales
+(Ref. SUDEBIP Anexo T.8 Grupo 1)
+
+DETALLE: Bienes Muebles, Instalaciones Provisionales, Estructuras Desmontables.
+Campos específicos a registrar:
+- Código interno
+- Serial del fabricante (si aplica, ej. contenedores o módulos prefabricados)
+- Marca / Fabricante
+- Modelo
+- Color
+- Material estructural (Aluminio, Acero galvanizado, Lona PVC, Panel sándwich)
+- Dimensiones / Área cubierta (Largo x Ancho x Alto en m)
+
+--------------------------------------------------------------------------------
+
+>>> TIPO ESPECÍFICO: Otros Elementos Devolutivos
+(Ref. SUDEBIP Anexo T.8 Grupo 1)
+
+DETALLE: Bienes Muebles, Otros Elementos devolutivos, Bienes Diversos No Clasificados.
+Campos específicos a registrar:
+- Código interno
+- Serial del fabricante (si posee)
+- Marca
+- Modelo
+- Color
+- Año de fabricación
+- Descripción técnica detallada del bien devolutivo
+
+--------------------------------------------------------------------------------
+2. CLASIFICACIÓN GENERAL: BIENES INMUEBLES
+(Ref. SUDEBIP Anexo T.12 - Datos de los Bienes Inmuebles del Órgano o Ente y Anexo B)
+--------------------------------------------------------------------------------
+
+>>> TIPO ESPECÍFICO: Edificaciones y Construcciones
+(Aplica a los detalles:
+- Edificios para Oficinas y Administración
+- Edificios para Educación, Aulas y Laboratorios
+- Edificios Médico-Asistenciales (Enfermería / Clínicas)
+- Galpones, Depósitos y Almacenes
+- Auditorios, Teatros y Salas de Conferencias
+- Instalaciones Deportivas y Recreacionales
+- Viviendas y Residencias Universitarias
+- Obras de Infraestructura)
+
+DETALLE: Bienes Inmuebles, Edificaciones y Construcciones, [Cualquiera de los 8 detalles anteriores].
+Campos específicos a registrar (OCULTA Marca, Modelo, Serial, Color):
+1. Identificación y Medidas Físicas (Anexo T.12):
+   - Código interno del inmueble
+   - Corresponde a una Sede registrada (Sí / No -> Código de Sede)
+   - Tipo específico de obra (solo si Detalle = Obras de Infraestructura: Vialidad, Cerca perimetral, Tanque de agua, Subestación)
+   - Año de construcción / Edad estimada
+   - Área de construcción (Valor numérico + Unidad de medida: m2, ha)
+   - Área del terreno donde se asienta (Valor numérico + Unidad de medida: m2, ha)
+   - Número de pisos / niveles (aplica a Edificios y Viviendas)
+   - Capacidad de aforo / puestos / camas (aplica a Auditorios, Aulas, Clínicas, Residencias)
+   - Uso actual de la edificación
+2. Datos Legales y de Registro Público (Anexo T.12):
+   - Oficina de Registro Inmobiliario / Notaría
+   - Número de documento / Registro
+   - Tomo
+   - Folio
+   - Protocolo
+   - Fecha de registro (DD/MM/AAAA)
+   - Propietario anterior
+   - Número de Catastro / Ficha Catastral
+3. Ubicación Geográfica y Linderos (Anexo T.12):
+   - País, Estado, Municipio, Parroquia, Ciudad
+   - Urbanización / Sector, Avenida / Calle, Referencia de ubicación
+   - Lindero Norte
+   - Lindero Sur
+   - Lindero Este
+   - Lindero Oeste
+   - Coordenadas Geográficas (Latitud / Longitud)
+   - Otras especificaciones estructurales / legales
+
+--------------------------------------------------------------------------------
+
+>>> TIPO ESPECÍFICO: Tierras y Terrenos
+(Aplica a los detalles:
+- Terrenos Urbanos
+- Terrenos Rurales / Agrícolas
+- Parcelas y Lotes Institucionales)
+
+DETALLE: Bienes Inmuebles, Tierras y Terrenos, [Cualquiera de los 3 detalles anteriores].
+Campos específicos a registrar (OCULTA Marca, Modelo, Serial, Color, Año de fabricación y Área de construcción):
+1. Identificación y Medidas Físicas (Anexo T.12):
+   - Código interno del terreno
+   - Clasificación específica SUDEBIP (Terreno, Hato, Hacienda, Finca, Fundo, Conuco, Embalse - Anexo B)
+   - Área total del terreno (Valor numérico + Unidad de medida: m2, Hectáreas)
+   - Uso actual / Vocación del terreno (Urbano institucional, Agrícola, Pecuario, Reserva, Baldío)
+   - Posee bienhechurías o construcciones menores (Sí / No -> descripción breve)
+2. Datos Legales y de Registro Público (Anexo T.12):
+   - Oficina de Registro Inmobiliario / Notaría
+   - Número de documento / Registro
+   - Tomo
+   - Folio
+   - Protocolo
+   - Fecha de registro (DD/MM/AAAA)
+   - Propietario anterior
+   - Número de Ficha Catastral / Código INTI (si es terreno rural/agrícola)
+3. Ubicación Geográfica y Linderos (Anexo T.12):
+   - País, Estado, Municipio, Parroquia, Ciudad
+   - Sector / Vía / Referencia de ubicación
+   - Lindero Norte
+   - Lindero Sur
+   - Lindero Este
+   - Lindero Oeste
+   - Coordenadas Geográficas / Poligonal (Latitud / Longitud)
+   - Otras especificaciones legales o topográficas
+
+--------------------------------------------------------------------------------
+3. CLASIFICACIÓN GENERAL: SEMOVIENTES (SI SE HABILITA EN EL CATÁLOGO)
+(Ref. SUDEBIP Anexo T.10 Grupo 3 - Datos de los Semovientes del Órgano o Ente)
+--------------------------------------------------------------------------------
+
+DETALLE: Semovientes, [Especie / Ganado / Animales de Trabajo o Investigación].
+Campos específicos a registrar (OCULTA Marca, Modelo, Serial industrial):
+- Código interno
+- Especie (Bovino, Equino, Porcino, Ovino, Caprino, Canino, Avícola, Otros)
+- Raza
+- Sexo (Macho / Hembra)
+- Fecha de nacimiento / Edad aproximada
+- Color / Pelaje y señas particulares
+- Número de hierro / Marca ganadera / Arete / Microchip de identificación
+- Peso aproximado (Kg)
+- Propósito / Uso (Investigación universitaria, Cría, Producción, Seguridad/Vigilancia, Carga)
+- Número de registro genealógico / sanitario (INSAI - si aplica)
+================================================================================

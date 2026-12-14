@@ -31,7 +31,7 @@ $menuAdmin = [
         ],
     ],
     [
-        'title' => 'Bienes',
+        'title' => 'Gestión de Bienes',
         'id' => 'sidebar-goods',
         'items' => [
             'registrar-bien' => ['Registrar bien', 'plus-square'],

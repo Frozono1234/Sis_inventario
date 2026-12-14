@@ -35,11 +35,28 @@ body[data-panel-route] .sidebar-content {
 
 body[data-panel-route] .sidebar .sidebar-link {
     margin: 0.125rem 0.75rem;
+    gap: 0.55rem;
     border-radius: var(--ui-radius-sm);
+    font-size: 0.78rem;
+    line-height: 1.3;
     transition:
         background-color var(--ui-transition),
         color var(--ui-transition),
         transform var(--ui-transition);
+}
+
+body[data-panel-route] .sidebar .sidebar-link .align-middle {
+    min-width: 0;
+}
+
+body[data-panel-route] .sidebar .sidebar-dropdown .sidebar-link {
+    padding-left: 2.6rem;
+    font-size: 0.74rem;
+}
+
+body[data-panel-route] .sidebar .sidebar-header {
+    font-size: 0.68rem;
+    letter-spacing: 0.035em;
 }
 
 body[data-panel-route] .sidebar .sidebar-link:hover {
@@ -170,26 +187,61 @@ body[data-panel-route] .table-responsive {
 
 body[data-panel-route] .table {
     margin-bottom: 0;
+    font-size: 0.77rem;
 }
 
 body[data-panel-route] .table thead th {
-    padding: 0.85rem 1rem;
+    padding: 0.6rem 0.7rem;
     border-bottom-width: 1px;
     color: var(--brand-muted);
-    font-size: 0.73rem;
+    font-size: 0.65rem;
     font-weight: 700;
-    letter-spacing: 0.045em;
+    letter-spacing: 0.035em;
     text-transform: uppercase;
     white-space: nowrap;
 }
 
 body[data-panel-route] .table tbody td {
-    padding: 0.85rem 1rem;
+    padding: 0.6rem 0.7rem;
+    line-height: 1.3;
     vertical-align: middle;
 }
 
 body[data-panel-route] .table tbody tr {
     transition: background-color var(--ui-transition);
+}
+
+body[data-panel-route] .table .btn {
+    min-height: 1.8rem;
+    padding: 0.2rem 0.4rem;
+    font-size: 0.68rem;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+body[data-panel-route] .table .form-select,
+body[data-panel-route] .table .form-control {
+    min-width: 0;
+    min-height: 1.9rem;
+    padding-top: 0.25rem;
+    padding-bottom: 0.25rem;
+    font-size: 0.72rem;
+}
+
+body[data-panel-route] .table form.d-flex {
+    gap: 0.25rem !important;
+}
+
+body[data-panel-route] .table .d-flex.gap-2 {
+    gap: 0.25rem !important;
+}
+
+body[data-panel-route] .support-tickets-table {
+    min-width: 52rem;
+}
+
+body[data-panel-route] .goods-table {
+    min-width: 50rem;
 }
 
 body[data-panel-route] .progress {
@@ -339,8 +391,13 @@ body.auth-page:not(.login-page) .card-body {
 
     body[data-panel-route] .table thead th,
     body[data-panel-route] .table tbody td {
-        padding-right: 0.75rem;
-        padding-left: 0.75rem;
+        padding-right: 0.55rem;
+        padding-left: 0.55rem;
+    }
+
+    body[data-panel-route] .sidebar .sidebar-link {
+        margin-right: 0.5rem;
+        margin-left: 0.5rem;
     }
 }
 
