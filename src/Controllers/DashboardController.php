@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace SisInventario\Controllers;
 
+use SisInventario\Helpers\DashboardPresenter;
+use SisInventario\Helpers\ViewHelper;
 use SisInventario\Models\AdminDashboardModel;
 use PDOException;
 use RuntimeException;
@@ -36,10 +38,17 @@ final class DashboardController
         $usuarioNombre = (string) ($_SESSION['nombre'] ?? 'Usuario');
         $usuarioCedula = (string) ($_SESSION['cedula'] ?? '');
         $partialOnly = false;
+        $escape = [ViewHelper::class, 'escape'];
 
         try {
             $this->dashboard ??= new AdminDashboardModel();
             $datos = $this->dashboard->obtenerResumen();
+            $datos['equipos_por_estado'] = DashboardPresenter::withBarWidths(
+                $datos['equipos_por_estado']
+            );
+            $datos['fallas_por_estado'] = DashboardPresenter::withBarWidths(
+                $datos['fallas_por_estado']
+            );
         } catch (PDOException | RuntimeException $exception) {
             $detalle = $exception->getPrevious()?->getMessage() ?? $exception->getMessage();
             error_log('Error al cargar el resumen del panel ' . $rutaPanel . ': ' . $detalle);

@@ -75,15 +75,10 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                <?php
-                                $equipmentComponents = array_values(array_filter(
-                                    $datos['componentes'],
-                                    static fn (array $component): bool =>
-                                        (int) $component['equipo_id']
-                                            === (int) $equipment['id']
-                                ));
-                                ?>
-                                <?php foreach ($equipmentComponents as $component): ?>
+                                <?php foreach (
+                                    $datos['componentes_por_equipo'][(int) $equipment['id']] ?? []
+                                    as $component
+                                ): ?>
                                     <tr>
                                         <td><?= $escape($component['tipo']) ?></td>
                                         <td><?= $escape(trim(

@@ -4,14 +4,16 @@ declare(strict_types=1);
 
 namespace SisInventario\Controllers;
 
-use SisInventario\Middleware\AuthMiddleware;
-use SisInventario\Models\AdminDashboardModel;
-use SisInventario\Models\BienesModel;
 use DomainException;
 use InvalidArgumentException;
 use LogicException;
 use PDOException;
 use RuntimeException;
+use SisInventario\Helpers\DashboardPresenter;
+use SisInventario\Helpers\ViewHelper;
+use SisInventario\Middleware\AuthMiddleware;
+use SisInventario\Models\AdminDashboardModel;
+use SisInventario\Models\BienesModel;
 use Throwable;
 
 final class AdminController
@@ -144,6 +146,7 @@ final class AdminController
         $partialPath = $view === 'resumen'
             ? dirname(__DIR__, 2) . '/views/partials/resumen.php'
             : dirname(__DIR__, 2) . '/views/partials/admin/' . $configuracionVista['file'];
+        $escape = [ViewHelper::class, 'escape'];
 
         try {
             if (in_array($view, ['registrar-bien', 'editar-bien'], true)) {
@@ -219,6 +222,110 @@ final class AdminController
                 http_response_code(404);
                 $errorPanel = 'El usuario solicitado no existe.';
             }
+            if ($view === 'editar-usuario' && $datos['usuario'] !== null) {
+                $usuarioActivo = in_array(
+                    strtolower((string) $datos['usuario']['activo']),
+                    ['1', 't', 'true'],
+                    true
+                );
+                $paginaListado = $pagina;
+            }
+            if ($view === 'componentes') {
+                $estadosComponente = [
+                    'Disponible',
+                    'Asignado',
+                    'En reparación',
+                    'Dañado',
+                    'Desincorporado',
+                ];
+                $tiposComponente = [
+                    'Memoria RAM',
+                    'Almacenamiento (SSD/HDD)',
+                    'Procesador',
+                    'Teclado',
+                    'Mouse',
+                    'Monitor',
+                    'Otro',
+                ];
+                $marcasComponente = [
+                    'Acer',
+                    'Adata',
+                    'AMD',
+                    'AOC',
+                    'Apple',
+                    'Asus',
+                    'BenQ',
+                    'Cooler Master',
+                    'Corsair',
+                    'Crucial',
+                    'Dell',
+                    'G.Skill',
+                    'HP',
+                    'Intel',
+                    'Kingston',
+                    'LG',
+                    'Lenovo',
+                    'Logitech',
+                    'Microsoft',
+                    'MSI',
+                    'Samsung',
+                    'Seagate',
+                    'TP-Link',
+                    'Western Digital',
+                    'Otra',
+                ];
+                $tiposFiltroComponente = array_values(array_unique(array_merge(
+                    $tiposComponente,
+                    array_column($datos['tipos_componentes'], 'tipo')
+                )));
+            }
+            if ($view === 'lista-bienes') {
+                $rutaPanel = $esRolBienes ? 'bienes' : 'admin';
+                $estadoLabels = [
+                    'OPERATIVO' => 'Operativo',
+                    'MANTENIMIENTO' => 'En mantenimiento',
+                    'INOPERATIVO' => 'Inoperativo',
+                    'DESINCORPORADO' => 'Desincorporado',
+                ];
+                $statusClasses = [
+                    'OPERATIVO' => 'available',
+                    'MANTENIMIENTO' => 'maintenance',
+                    'INOPERATIVO' => 'inactive',
+                    'DESINCORPORADO' => 'inactive',
+                ];
+                $filtros = $datos['filtros'];
+                $parametrosPaginacion = [
+                    'view' => 'lista-bienes',
+                    'q' => $filtros['busqueda'],
+                    'codigo' => $filtros['codigo'],
+                    'serial' => $filtros['serial'],
+                    'id_clas' => $filtros['id_clas'] ?? '',
+                    'id_esp' => $filtros['id_esp'] ?? '',
+                    'unidad_administrativa' => $filtros['unidad_administrativa'],
+                    'custodio' => $filtros['custodio'],
+                    'estado_operativo' => $filtros['estado_operativo'] ?? '',
+                ];
+                foreach ($datos['bienes'] as &$bien) {
+                    $bien['status_class'] = $statusClasses[$bien['estado_operativo']]
+                        ?? 'inactive';
+                    $bien['details_url'] = AuthMiddleware::url(
+                        $rutaPanel,
+                        ['view' => 'editar-bien', 'bien_id' => $bien['id']]
+                    );
+                    $bien['descripcion'] = trim(implode(' ', array_filter([
+                        $bien['tipo_detalle'],
+                        $bien['marca'],
+                        $bien['modelo'],
+                        $bien['color'],
+                    ])));
+                    $bien['seriales'] = implode(', ', array_filter([
+                        $bien['numero_serie'],
+                        $bien['serial_carroceria'],
+                        $bien['serial_motor'],
+                    ]));
+                }
+                unset($bien);
+            }
         } catch (PDOException | RuntimeException $exception) {
             $detalle = $exception->getPrevious()?->getMessage() ?? $exception->getMessage();
             error_log('Error al cargar el panel de administración: ' . $detalle);
@@ -226,6 +333,15 @@ final class AdminController
             $errorPanel = 'No se pudieron cargar los datos de esta sección.';
             require dirname(__DIR__, 2) . '/views/admin/dashboard.php';
             return;
+        }
+
+        if ($view === 'resumen') {
+            $datos['equipos_por_estado'] = DashboardPresenter::withBarWidths(
+                $datos['equipos_por_estado']
+            );
+            $datos['fallas_por_estado'] = DashboardPresenter::withBarWidths(
+                $datos['fallas_por_estado']
+            );
         }
 
         require dirname(__DIR__, 2) . '/views/admin/dashboard.php';

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace SisInventario\Controllers;
 
+use SisInventario\Helpers\ViewHelper;
 use SisInventario\Middleware\AuthMiddleware;
 use SisInventario\Models\PasswordResetModel;
 use SisInventario\Models\UsuarioModel;
@@ -39,6 +40,7 @@ final class AuthController
 
         http_response_code($status);
         $csrfToken = AuthMiddleware::tokenCsrf();
+        $escape = [ViewHelper::class, 'escape'];
         require dirname(__DIR__, 2) . '/views/auth/login.php';
     }
 
@@ -61,6 +63,7 @@ final class AuthController
 
         http_response_code($status);
         $csrfToken = AuthMiddleware::tokenCsrf();
+        $escape = [ViewHelper::class, 'escape'];
         require dirname(__DIR__, 2) . '/views/auth/register.php';
     }
 
@@ -68,6 +71,7 @@ final class AuthController
     {
         header('Cache-Control: no-store');
         $csrfToken = AuthMiddleware::tokenCsrf();
+        $escape = [ViewHelper::class, 'escape'];
         require dirname(__DIR__, 2) . '/views/auth/forgot-password.php';
     }
 
@@ -171,6 +175,7 @@ final class AuthController
 
         http_response_code($status);
         $csrfToken = AuthMiddleware::tokenCsrf();
+        $escape = [ViewHelper::class, 'escape'];
         require dirname(__DIR__, 2) . '/views/auth/reset-password.php';
     }
 

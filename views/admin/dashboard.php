@@ -10,11 +10,6 @@ $usuarioNombre = (string) ($_SESSION['nombre'] ?? 'Administrador');
 $usuarioCedula = (string) ($_SESSION['cedula'] ?? '');
 
 if ($partialOnly) {
-    $escape = static fn (mixed $value): string => htmlspecialchars(
-        (string) ($value ?? ''),
-        ENT_QUOTES | ENT_SUBSTITUTE,
-        'UTF-8'
-    );
     if (isset($errorPanel)) {
         echo '<div class="system-notice system-notice--error" role="alert" '
             . 'data-auto-dismiss="5">'

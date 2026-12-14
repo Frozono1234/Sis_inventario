@@ -1,12 +1,4 @@
 <?php use SisInventario\Middleware\AuthMiddleware; ?>
-<?php
-$usuarioActivo = in_array(
-    strtolower((string) $datos['usuario']['activo']),
-    ['1', 't', 'true'],
-    true
-);
-$paginaListado = max(1, $pagina);
-?>
 <div class="container-fluid p-0">
     <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-3">
         <div>

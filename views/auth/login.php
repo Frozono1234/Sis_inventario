@@ -11,13 +11,15 @@ $notificationsCss = AssetHelper::url('css/notifications.css');
 $institutionThemeCss = AssetHelper::url('css/institution-theme.css');
 $notificationsJs = AssetHelper::url('js/notifications.js');
 $loginCss = AssetHelper::url('css/login.css');
+$tailadminCss = AssetHelper::url('css/tailadmin-components.css');
+$uiJs = AssetHelper::url('js/ui.js');
 ?>
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="csrf-token" content="<?= htmlspecialchars($csrfToken, ENT_QUOTES, 'UTF-8') ?>">
+    <meta name="csrf-token" content="<?= $escape($csrfToken) ?>">
     <title>Ingreso | Sistema de Inventario</title>
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
@@ -25,31 +27,32 @@ $loginCss = AssetHelper::url('css/login.css');
         rel="stylesheet">
     <link
         rel="stylesheet"
-        href="<?= htmlspecialchars(AssetHelper::url('css/template.css'), ENT_QUOTES, 'UTF-8') ?>">
+        href="<?= $escape(AssetHelper::url('css/template.css')) ?>">
     <link
         rel="stylesheet"
-        href="<?= htmlspecialchars($institutionThemeCss, ENT_QUOTES, 'UTF-8') ?>">
+        href="<?= $escape($institutionThemeCss) ?>">
     <link
         rel="stylesheet"
-        href="<?= htmlspecialchars($notificationsCss, ENT_QUOTES, 'UTF-8') ?>">
+        href="<?= $escape($notificationsCss) ?>">
     <link
         rel="stylesheet"
-        href="<?= htmlspecialchars($loginCss, ENT_QUOTES, 'UTF-8') ?>">
+        href="<?= $escape($loginCss) ?>">
+    <link
+        rel="stylesheet"
+        href="<?= $escape($tailadminCss) ?>">
 </head>
 <body class="login-page">
+    <div class="app-page-loader" data-page-loader aria-hidden="true">
+        <span class="app-page-loader__spinner"></span>
+    </div>
     <main class="login-shell">
-        <a class="login-brand" href="<?= htmlspecialchars(
-            AuthMiddleware::url('login'),
-            ENT_QUOTES,
-            'UTF-8'
-        ) ?>" aria-label="Sistema de Inventario, inicio">
+        <a
+            class="login-brand"
+            href="<?= $escape(AuthMiddleware::url('login')) ?>"
+            aria-label="Sistema de Inventario, inicio">
             <img
                 class="login-brand__logo"
-                src="<?= htmlspecialchars(
-                    AssetHelper::url('img/logo_hero.png'),
-                    ENT_QUOTES,
-                    'UTF-8'
-                ) ?>"
+                src="<?= $escape(AssetHelper::url('img/logo_hero.png')) ?>"
                 alt="">
             <span class="login-brand__name">SISTEMA DE INVENTARIO</span>
         </a>
@@ -126,22 +129,18 @@ $loginCss = AssetHelper::url('css/login.css');
                         class="system-notice system-notice--error"
                         role="alert"
                         data-auto-dismiss="5">
-                        <?= htmlspecialchars($error, ENT_QUOTES, 'UTF-8') ?>
+                        <?= $escape($error) ?>
                     </div>
                 <?php endif; ?>
 
                 <form
                     method="post"
-                    action="<?= htmlspecialchars(
-                        AuthMiddleware::url('login'),
-                        ENT_QUOTES,
-                        'UTF-8'
-                    ) ?>"
+                    action="<?= $escape(AuthMiddleware::url('login')) ?>"
                     data-login-form>
                     <input
                         type="hidden"
                         name="csrf_token"
-                        value="<?= htmlspecialchars($csrfToken, ENT_QUOTES, 'UTF-8') ?>">
+                        value="<?= $escape($csrfToken) ?>">
                     <div class="mb-3">
                         <label class="form-label" for="credencial">
                             Cédula o correo institucional
@@ -193,39 +192,22 @@ $loginCss = AssetHelper::url('css/login.css');
                 </form>
 
                 <nav class="login-links" aria-label="Ayuda de acceso">
-                    <a href="<?= htmlspecialchars(
-                        AuthMiddleware::url('forgot-password'),
-                        ENT_QUOTES,
-                        'UTF-8'
-                    ) ?>">
+                    <a href="<?= $escape(AuthMiddleware::url('forgot-password')) ?>">
                         ¿Olvidaste tu contraseña?
                     </a>
                     <p>
                         ¿No tienes una cuenta?
-                        <a href="<?= htmlspecialchars(
-                            AuthMiddleware::url('register'),
-                            ENT_QUOTES,
-                            'UTF-8'
-                        ) ?>">Regístrate</a>
+                        <a href="<?= $escape(AuthMiddleware::url('register')) ?>">
+                            Regístrate
+                        </a>
                     </p>
                 </nav>
             </section>
         </div>
     </main>
-    <script defer src="<?= htmlspecialchars(
-        $notificationsJs,
-        ENT_QUOTES,
-        'UTF-8'
-    ) ?>"></script>
-    <script defer src="<?= htmlspecialchars(
-        AssetHelper::url('js/template.js'),
-        ENT_QUOTES,
-        'UTF-8'
-    ) ?>"></script>
-    <script defer src="<?= htmlspecialchars(
-        AssetHelper::url('js/auth/login.js'),
-        ENT_QUOTES,
-        'UTF-8'
-    ) ?>"></script>
+    <script defer src="<?= $escape($notificationsJs) ?>"></script>
+    <script defer src="<?= $escape(AssetHelper::url('js/template.js')) ?>"></script>
+    <script defer src="<?= $escape(AssetHelper::url('js/auth/login.js')) ?>"></script>
+    <script defer src="<?= $escape($uiJs) ?>"></script>
 </body>
 </html>

@@ -9,6 +9,7 @@ use InvalidArgumentException;
 use PDOException;
 use RuntimeException;
 use SisInventario\Helpers\AssetHelper;
+use SisInventario\Helpers\ViewHelper;
 use SisInventario\Middleware\AuthMiddleware;
 use SisInventario\Models\EmployeeDashboardModel;
 use Throwable;
@@ -51,11 +52,7 @@ final class EmployeeController
         $rolVista = strtolower(trim((string) ($_SESSION['rol'] ?? 'empleado')));
         $rutaPanel = 'usuario';
         $viewTitle = $viewConfig['title'];
-        $escape = static fn (mixed $value): string => htmlspecialchars(
-            (string) ($value ?? ''),
-            ENT_QUOTES | ENT_SUBSTITUTE,
-            'UTF-8'
-        );
+        $escape = [ViewHelper::class, 'escape'];
 
         try {
             $this->employee ??= new EmployeeDashboardModel();
@@ -79,6 +76,13 @@ final class EmployeeController
                     'perfil' => $this->employee->obtenerMiPerfil($employeeId),
                 ],
             };
+            if (isset($datos['componentes'])) {
+                $datos['componentes_por_equipo'] = [];
+                foreach ($datos['componentes'] as $component) {
+                    $equipmentId = (int) ($component['equipo_id'] ?? 0);
+                    $datos['componentes_por_equipo'][$equipmentId][] = $component;
+                }
+            }
             if (array_key_exists('perfil', $datos) && $datos['perfil'] === null) {
                 http_response_code(404);
                 $errorPanel = 'No se encontró el perfil del empleado.';

@@ -6,11 +6,6 @@ use SisInventario\Helpers\AssetHelper;
 use SisInventario\Middleware\AuthMiddleware;
 
 /** @var string $csrfToken */
-$escape = static fn (string $value): string => htmlspecialchars(
-    $value,
-    ENT_QUOTES | ENT_SUBSTITUTE,
-    'UTF-8'
-);
 ?>
 <!DOCTYPE html>
 <html lang="es">
@@ -28,8 +23,14 @@ $escape = static fn (string $value): string => htmlspecialchars(
     <link
         rel="stylesheet"
         href="<?= $escape(AssetHelper::url('css/notifications.css')) ?>">
+    <link
+        rel="stylesheet"
+        href="<?= $escape(AssetHelper::url('css/tailadmin-components.css')) ?>">
 </head>
 <body class="auth-page">
+    <div class="app-page-loader" data-page-loader aria-hidden="true">
+        <span class="app-page-loader__spinner"></span>
+    </div>
     <main class="container d-flex flex-column">
         <div class="row vh-100">
             <div class="col-sm-10 col-md-8 col-lg-6 col-xl-5 mx-auto d-table h-100">
@@ -95,5 +96,6 @@ $escape = static fn (string $value): string => htmlspecialchars(
     </main>
     <script defer src="<?= $escape(AssetHelper::url('js/notifications.js')) ?>"></script>
     <script defer src="<?= $escape(AssetHelper::url('js/auth/password-reset.js')) ?>"></script>
+    <script defer src="<?= $escape(AssetHelper::url('js/ui.js')) ?>"></script>
 </body>
 </html>

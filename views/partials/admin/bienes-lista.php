@@ -1,31 +1,6 @@
 <?php
 
 use SisInventario\Middleware\AuthMiddleware;
-
-$estadoLabels = [
-    'OPERATIVO' => 'Operativo',
-    'MANTENIMIENTO' => 'En mantenimiento',
-    'INOPERATIVO' => 'Inoperativo',
-    'DESINCORPORADO' => 'Desincorporado',
-];
-$statusClasses = [
-    'OPERATIVO' => 'available',
-    'MANTENIMIENTO' => 'maintenance',
-    'INOPERATIVO' => 'inactive',
-    'DESINCORPORADO' => 'inactive',
-];
-$filtros = $datos['filtros'];
-$parametrosPaginacion = [
-    'view' => 'lista-bienes',
-    'q' => $filtros['busqueda'],
-    'codigo' => $filtros['codigo'],
-    'serial' => $filtros['serial'],
-    'id_clas' => $filtros['id_clas'] ?? '',
-    'id_esp' => $filtros['id_esp'] ?? '',
-    'unidad_administrativa' => $filtros['unidad_administrativa'],
-    'custodio' => $filtros['custodio'],
-    'estado_operativo' => $filtros['estado_operativo'] ?? '',
-];
 ?>
 <div class="goods-module">
     <div class="goods-content">
@@ -233,25 +208,6 @@ $parametrosPaginacion = [
                         </thead>
                         <tbody>
                             <?php foreach ($datos['bienes'] as $bien): ?>
-                                <?php
-                                $statusClass = $statusClasses[$bien['estado_operativo']]
-                                    ?? 'inactive';
-                                $detailsUrl = AuthMiddleware::url(
-                                    $rutaPanel,
-                                    ['view' => 'editar-bien', 'bien_id' => $bien['id']]
-                                );
-                                $descripcion = trim(implode(' ', array_filter([
-                                    $bien['tipo_detalle'],
-                                    $bien['marca'],
-                                    $bien['modelo'],
-                                    $bien['color'],
-                                ])));
-                                $seriales = implode(', ', array_filter([
-                                    $bien['numero_serie'],
-                                    $bien['serial_carroceria'],
-                                    $bien['serial_motor'],
-                                ]));
-                                ?>
                                 <tr>
                                     <td>
                                         <span class="goods-code">
@@ -267,10 +223,12 @@ $parametrosPaginacion = [
                                         <strong><?= $escape($bien['categoria_especifica']
                                             ?: $bien['tipo_detalle']) ?></strong>
                                         <span class="goods-table__secondary">
-                                            <?= $escape($seriales !== '' ? $seriales : 'Sin serial') ?>
+                                            <?= $escape($bien['seriales'] !== ''
+                                                ? $bien['seriales']
+                                                : 'Sin serial') ?>
                                         </span>
                                         <span class="goods-table__secondary">
-                                            <?= $escape($descripcion) ?>
+                                            <?= $escape($bien['descripcion']) ?>
                                         </span>
                                     </td>
                                     <td>
@@ -292,7 +250,9 @@ $parametrosPaginacion = [
                                         </span>
                                     </td>
                                     <td>
-                                        <span class="goods-status goods-status--<?= $statusClass ?>">
+                                        <span class="goods-status goods-status--<?= $escape(
+                                            $bien['status_class']
+                                        ) ?>">
                                             <?= $escape(
                                                 $estadoLabels[$bien['estado_operativo']]
                                                     ?? $bien['estado_operativo']
@@ -304,7 +264,7 @@ $parametrosPaginacion = [
                                             <?php if ($bien['estado_operativo'] !== 'DESINCORPORADO'): ?>
                                                 <a
                                                     class="btn btn-sm btn-outline-secondary"
-                                                    href="<?= $escape($detailsUrl) ?>"
+                                                    href="<?= $escape($bien['details_url']) ?>"
                                                     data-admin-view="editar-bien">
                                                     Editar
                                                 </a>

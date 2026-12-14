@@ -49,17 +49,9 @@
                     <?php if ($datos['equipos_por_estado'] === []): ?>
                         <p class="text-muted mb-0">No hay equipos registrados.</p>
                     <?php else: ?>
-                        <?php
-                        $maxEquipos = max(array_map(
-                            static fn (array $fila): int => (int) $fila['total'],
-                            $datos['equipos_por_estado']
-                        ));
-                        ?>
                         <?php foreach ($datos['equipos_por_estado'] as $fila):
                             $total = (int) $fila['total'];
-                            $ancho = $maxEquipos > 0
-                                ? (int) round($total / $maxEquipos * 100)
-                                : 0;
+                            $ancho = $fila['ancho'];
                             ?>
                             <div class="mb-3">
                                 <div class="d-flex justify-content-between mb-1">
@@ -91,17 +83,9 @@
                     <?php if ($datos['fallas_por_estado'] === []): ?>
                         <p class="text-muted mb-0">No hay reportes de fallas registrados.</p>
                     <?php else: ?>
-                        <?php
-                        $maxFallas = max(array_map(
-                            static fn (array $fila): int => (int) $fila['total'],
-                            $datos['fallas_por_estado']
-                        ));
-                        ?>
                         <?php foreach ($datos['fallas_por_estado'] as $fila):
                             $total = (int) $fila['total'];
-                            $ancho = $maxFallas > 0
-                                ? (int) round($total / $maxFallas * 100)
-                                : 0;
+                            $ancho = $fila['ancho'];
                             ?>
                             <div class="mb-3">
                                 <div class="d-flex justify-content-between mb-1">

@@ -1,45 +1,4 @@
 <?php use SisInventario\Middleware\AuthMiddleware; ?>
-<?php $estadosComponente = ['Disponible', 'Asignado', 'En reparación', 'Dañado', 'Desincorporado']; ?>
-<?php $tiposComponente = [
-    'Memoria RAM',
-    'Almacenamiento (SSD/HDD)',
-    'Procesador',
-    'Teclado',
-    'Mouse',
-    'Monitor',
-    'Otro',
-]; ?>
-<?php $tiposFiltroComponente = array_values(array_unique(array_merge(
-    $tiposComponente,
-    array_column($datos['tipos_componentes'], 'tipo')
-))); ?>
-<?php $marcasComponente = [
-    'Acer',
-    'Adata',
-    'AMD',
-    'AOC',
-    'Apple',
-    'Asus',
-    'BenQ',
-    'Cooler Master',
-    'Corsair',
-    'Crucial',
-    'Dell',
-    'G.Skill',
-    'HP',
-    'Intel',
-    'Kingston',
-    'LG',
-    'Lenovo',
-    'Logitech',
-    'Microsoft',
-    'MSI',
-    'Samsung',
-    'Seagate',
-    'TP-Link',
-    'Western Digital',
-    'Otra',
-]; ?>
 <div class="container-fluid p-0">
     <section data-inventory-screen="list">
         <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-3">

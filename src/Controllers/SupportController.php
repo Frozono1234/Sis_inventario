@@ -10,6 +10,8 @@ use LogicException;
 use PDOException;
 use RuntimeException;
 use SisInventario\Helpers\AssetHelper;
+use SisInventario\Helpers\DashboardPresenter;
+use SisInventario\Helpers\ViewHelper;
 use SisInventario\Middleware\AuthMiddleware;
 use SisInventario\Models\AdminDashboardModel;
 use SisInventario\Models\SupportDashboardModel;
@@ -70,11 +72,7 @@ final class SupportController
         $usuarioCedula = (string) ($_SESSION['cedula'] ?? '');
         $rolVista = 'soporte';
         $rutaPanel = 'soporte';
-        $escape = static fn (mixed $value): string => htmlspecialchars(
-            (string) ($value ?? ''),
-            ENT_QUOTES | ENT_SUBSTITUTE,
-            'UTF-8'
-        );
+        $escape = [ViewHelper::class, 'escape'];
 
         try {
             $this->inventory ??= new AdminDashboardModel();
@@ -128,7 +126,15 @@ final class SupportController
     private function loadViewData(string $view, int $tecnicoId): array
     {
         if ($view === 'resumen') {
-            return $this->support->obtenerResumen();
+            $data = $this->support->obtenerResumen();
+            $data['equipos_por_estado'] = DashboardPresenter::withBarWidths(
+                $data['equipos_por_estado']
+            );
+            $data['componentes_por_estado'] = DashboardPresenter::withBarWidths(
+                $data['componentes_por_estado']
+            );
+
+            return $data;
         }
         if ($view === 'tickets') {
             return ['tickets' => $this->support->listarTickets($tecnicoId)];

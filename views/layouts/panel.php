@@ -5,18 +5,15 @@ declare(strict_types=1);
 use SisInventario\Helpers\AssetHelper;
 use SisInventario\Middleware\AuthMiddleware;
 
-$escape = static fn (mixed $value): string => htmlspecialchars(
-    (string) ($value ?? ''),
-    ENT_QUOTES | ENT_SUBSTITUTE,
-    'UTF-8'
-);
 $templateCss = AssetHelper::url('css/template.css');
 $panelCss = AssetHelper::url('css/admin-theme.css');
 $notificationsCss = AssetHelper::url('css/notifications.css');
 $institutionThemeCss = AssetHelper::url('css/institution-theme.css');
+$tailadminCss = AssetHelper::url('css/tailadmin-components.css');
 $templateJs = AssetHelper::url('js/template.js');
 $notificationsJs = AssetHelper::url('js/notifications.js');
 $layoutJs = AssetHelper::url('js/layout.js');
+$uiJs = AssetHelper::url('js/ui.js');
 ?>
 <!DOCTYPE html>
 <html lang="es">
@@ -32,6 +29,7 @@ $layoutJs = AssetHelper::url('js/layout.js');
     <link rel="stylesheet" href="<?= $escape($templateCss) ?>">
     <link rel="stylesheet" href="<?= $escape($panelCss) ?>">
     <link rel="stylesheet" href="<?= $escape($notificationsCss) ?>">
+    <link rel="stylesheet" href="<?= $escape($tailadminCss) ?>">
     <?php if (in_array($rutaPanel, ['admin', 'bienes'], true)): ?>
         <link
             rel="stylesheet"
@@ -42,6 +40,9 @@ $layoutJs = AssetHelper::url('js/layout.js');
 <body
     data-admin-view="<?= $escape($view) ?>"
     data-panel-route="<?= $escape($rutaPanel) ?>">
+    <div class="app-page-loader" data-page-loader aria-hidden="true">
+        <span class="app-page-loader__spinner"></span>
+    </div>
     <div class="wrapper">
         <?php require __DIR__ . '/sidebar.php'; ?>
 
@@ -190,6 +191,7 @@ $layoutJs = AssetHelper::url('js/layout.js');
     <?php endif; ?>
     <script defer src="<?= $escape($templateJs) ?>"></script>
     <script defer src="<?= $escape($notificationsJs) ?>"></script>
+    <script defer src="<?= $escape($uiJs) ?>"></script>
     <script type="module" src="<?= $escape($layoutJs) ?>"></script>
     <?php if (isset($pageScript)): ?>
         <script type="module" src="<?= $escape($pageScript) ?>"></script>

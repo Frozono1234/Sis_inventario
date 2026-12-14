@@ -47,15 +47,9 @@
                         <?php if ($states === []): ?>
                             <p class="text-muted mb-0">No hay registros disponibles.</p>
                         <?php else:
-                            $maximum = max(array_map(
-                                static fn (array $row): int => (int) $row['total'],
-                                $states
-                            ));
                             foreach ($states as $row):
                                 $total = (int) $row['total'];
-                                $width = $maximum > 0
-                                    ? (int) round($total / $maximum * 100)
-                                    : 0;
+                                $width = $row['ancho'];
                                 ?>
                                 <div class="mb-3">
                                     <div class="d-flex justify-content-between mb-1">
